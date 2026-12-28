@@ -333,7 +333,7 @@ class ExecutorService extends \Thread
                     // delegate all other commands to entity itself by default
                     default:
                         // try to execute given command with arguments
-                        $this->return = call_user_func_array(array(&$entityInstance, $this->cmd), $this->args);
+                        $this->return = call_user_func_array(array(&$entityInstance, $this->cmd), array_values($this->args));
 
                         // check if promises are given
                         if ($this->callback) {
@@ -345,7 +345,7 @@ class ExecutorService extends \Thread
                         }
                 }
 
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 // catch and hold all exceptions throws while processing for further usage
                 $this->exception = $e;
             }

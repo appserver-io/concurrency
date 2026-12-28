@@ -1,3 +1,17 @@
+# Version 0.4.0
+
+## Bugfixes
+
+* None
+
+## Features
+
+* Compatibility with PHP 8 (requires at least 8.2)
+* Pass argument lists without their keys, that PHP 8 takes for named arguments
+* Handle \Throwable instead of \Exception only
+* Declare all properties
+* Switch unit tests to PHPUnit 10.5
+
 # Version 0.3.0
 
 ## Bugfixes

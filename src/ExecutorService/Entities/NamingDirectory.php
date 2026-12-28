@@ -33,6 +33,34 @@ namespace AppserverIo\Concurrency\ExecutorService\Entities;
  */
 class NamingDirectory
 {
+
+    /**
+     * The parent.
+     *
+     * @var mixed
+     */
+    protected $parent;
+
+    /**
+     * The name.
+     *
+     * @var mixed
+     */
+    protected $name;
+
+    /**
+     * The scheme.
+     *
+     * @var mixed
+     */
+    protected $scheme;
+
+    /**
+     * The data.
+     *
+     * @var mixed
+     */
+    protected $data;
     /**
      * Binds the passed instance with the name to the naming directory.
      *
@@ -154,7 +182,7 @@ class NamingDirectory
                     }
     
                     // invoke the callback
-                    return call_user_func_array($value, $bindArgs);
+                    return call_user_func_array($value, array_values($bindArgs));
                 }
     
                 // search recursive
