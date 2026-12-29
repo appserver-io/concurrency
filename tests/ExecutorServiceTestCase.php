@@ -35,13 +35,13 @@ use AppserverIo\Concurrency\ExecutorService as ExS;
  * @link      https://github.com/appserver-io/concurrency
  * @link      http://www.appserver.io
  */
-class ExecutorServiceTestCase extends \PHPUnit_Framework_TestCase
+class ExecutorServiceTestCase extends \PHPUnit\Framework\TestCase
 {
     /**
      * (non-PHPdoc)
-     * @see PHPUnit_Framework_TestCase::setUp()
+     * @see PHPUnit\Framework\TestCase::setUp()
      */
-    public function setUp()
+    public function setUp(): void
     {
         // init ExecutorService
         ExS\Core::init();
@@ -49,9 +49,9 @@ class ExecutorServiceTestCase extends \PHPUnit_Framework_TestCase
     
     /**
      * (non-PHPdoc)
-     * @see PHPUnit_Framework_TestCase::tearDown()
+     * @see PHPUnit\Framework\TestCase::tearDown()
      */
-    public function tearDown()
+    public function tearDown(): void
     {
         // shutdown ExecutorService
         ExS\Core::shutdown();

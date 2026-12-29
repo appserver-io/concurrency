@@ -35,13 +35,13 @@ use AppserverIo\Concurrency\ExecutorService as ExS;
  * @link      https://github.com/appserver-io/concurrency
  * @link      http://www.appserver.io
  */
-class CoreTest extends \PHPUnit_Framework_TestCase
+class CoreTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * (non-PHPdoc)
-     * @see PHPUnit_Framework_TestCase::tearDown()
+     * @see PHPUnit\Framework\TestCase::tearDown()
      */
-    public function tearDown()
+    public function tearDown(): void
     {
         // shutdown manually if test leaves the executor service running
         // if this is not happen, the test suite will not exit its process
@@ -93,13 +93,13 @@ class CoreTest extends \PHPUnit_Framework_TestCase
      * Test if everything is clean after shutdown when executor service was 
      * not initialised before.
      *
-     * @expectedException              \AppserverIo\Concurrency\ExecutorService\Exception
-     * @expectedExceptionMessageRegExp /Failed to get instance '.*'\. Please call init\(\) in global scope first and check if PTHREADS_ALLOW_GLOBALS/
      * 
      * @return void
      */
     public function testShutdownFunctionWithoutSpecificEntityNotInitialised()
     {
+        $this->expectException(\AppserverIo\Concurrency\ExecutorService\Exception::class);
+        $this->expectExceptionMessageMatches('/Failed to get instance \'.*\'\. Please call init\(\) in global scope first and check if PTHREADS_ALLOW_GLOBALS/');
         ExS\Core::shutdown();
     }
     
@@ -130,13 +130,13 @@ class CoreTest extends \PHPUnit_Framework_TestCase
     /**
      * Test newFromEntity function with duplicate classname non alias initialised
      *
-     * @expectedException              \AppserverIo\Concurrency\ExecutorService\Exception
-     * @expectedExceptionMessageRegExp /Entity '\\stdClass' has already been created\./
      *
      * @return void
      */
     public function testNewFromEntityFunctionWithIdenticalClassNameNonAliasInitialised()
     {
+        $this->expectException(\AppserverIo\Concurrency\ExecutorService\Exception::class);
+        $this->expectExceptionMessageMatches('/Entity \'\\\\stdClass\' has already been created\./');
         ExS\Core::init();
         $stdClassExS = ExS\Core::newFromEntity('\stdClass');
         $stdClassExS = ExS\Core::newFromEntity('\stdClass');
@@ -145,13 +145,13 @@ class CoreTest extends \PHPUnit_Framework_TestCase
     /**
      * Test newFromEntity function with duplicate classname alias initialised
      *
-     * @expectedException              \AppserverIo\Concurrency\ExecutorService\Exception
-     * @expectedExceptionMessageRegExp /Entity '\\stdClass' with alias 'entity-01' has already been created\./
      *
      * @return void
      */
     public function testNewFromEntityFunctionWithIdenticalClassNameAliasInitialised()
     {
+        $this->expectException(\AppserverIo\Concurrency\ExecutorService\Exception::class);
+        $this->expectExceptionMessageMatches('/Entity \'\\\\stdClass\' with alias \'entity-01\' has already been created\./');
         ExS\Core::init();
         $stdClassExS = ExS\Core::newFromEntity('\stdClass', 'entity-01');
         $stdClassExS = ExS\Core::newFromEntity('\stdClass', 'entity-01');
@@ -160,13 +160,13 @@ class CoreTest extends \PHPUnit_Framework_TestCase
     /**
      * Test newFromEntity function not initialised
      *
-     * @expectedException              \AppserverIo\Concurrency\ExecutorService\Exception
-     * @expectedExceptionMessageRegExp /Failed to get instance '.*'\. Please call init\(\) in global scope first and check if PTHREADS_ALLOW_GLOBALS/
      *
      * @return void
      */
     public function testNewFromEntityFunctionNotInitialised()
     {
+        $this->expectException(\AppserverIo\Concurrency\ExecutorService\Exception::class);
+        $this->expectExceptionMessageMatches('/Failed to get instance \'.*\'\. Please call init\(\) in global scope first and check if PTHREADS_ALLOW_GLOBALS/');
         ExS\Core::newFromEntity('\stdClass');
     }
     
@@ -202,13 +202,13 @@ class CoreTest extends \PHPUnit_Framework_TestCase
     /**
      * Test getInstance function not initialised
      *
-     * @expectedException              \AppserverIo\Concurrency\ExecutorService\Exception
-     * @expectedExceptionMessageRegExp /Failed to get instance '.*'\. Please call init\(\) in global scope first and check if PTHREADS_ALLOW_GLOBALS/
      *
      * @return void
      */
     public function testGetInstanceNotInitialised()
     {
+        $this->expectException(\AppserverIo\Concurrency\ExecutorService\Exception::class);
+        $this->expectExceptionMessageMatches('/Failed to get instance \'.*\'\. Please call init\(\) in global scope first and check if PTHREADS_ALLOW_GLOBALS/');
         ExS\Core::getInstance();
     }
 
@@ -238,13 +238,13 @@ class CoreTest extends \PHPUnit_Framework_TestCase
     /**
      * Test getEntity function when entity was not created before and ExS was initialised
      *
-     * @expectedException              \AppserverIo\Concurrency\ExecutorService\Exception
-     * @expectedExceptionMessageRegExp /Entity 'storage' does not exist\./
      *
      * @return void
      */
     public function testGetEntityNotCreatedBeforeInitialised()
     {
+        $this->expectException(\AppserverIo\Concurrency\ExecutorService\Exception::class);
+        $this->expectExceptionMessageMatches('/Entity \'storage\' does not exist\./');
         ExS\Core::init();
         $entity = ExS\Core::getEntity('storage');
     }
