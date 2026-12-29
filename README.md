@@ -3,7 +3,7 @@
 [![Latest Stable Version](https://img.shields.io/packagist/v/appserver-io/concurrency.svg?style=flat-square)](https://packagist.org/packages/appserver-io/concurrency) 
  [![Total Downloads](https://img.shields.io/packagist/dt/appserver-io/concurrency.svg?style=flat-square)](https://packagist.org/packages/appserver-io/concurrency)
  [![License](https://img.shields.io/packagist/l/appserver-io/concurrency.svg?style=flat-square)](https://packagist.org/packages/appserver-io/concurrency)
- [![Build Status](https://img.shields.io/travis/appserver-io/concurrency/master.svg?style=flat-square)](http://travis-ci.org/appserver-io/concurrency)
+ [![Tests](https://github.com/appserver-io/concurrency/actions/workflows/tests.yml/badge.svg)](https://github.com/appserver-io/concurrency/actions/workflows/tests.yml)
  [![Code Coverage](https://img.shields.io/codeclimate/github/appserver-io/concurrency.svg?style=flat-square)](https://codeclimate.com/github/appserver-io/concurrency)
  [![Code Quality](https://img.shields.io/codeclimate/coverage/github/appserver-io/concurrency.svg?style=flat-square)](https://codeclimate.com/github/appserver-io/concurrency)
 
